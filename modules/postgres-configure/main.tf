@@ -142,3 +142,15 @@ resource "postgresql_default_privileges" "flyway_tables_to_user" {
 
   depends_on = [postgresql_default_privileges.flyway_sequences_to_user]
 }
+
+// Extensions are created here as doadmin because the app's Flyway user may not
+// create them. The app's migration still runs `create extension if not exists`,
+// which is a no-op once this exists. drop_cascade stays false so removing this
+// block fails instead of silently dropping dependent indexes.
+resource "postgresql_extension" "pg_trgm" {
+  name     = "pg_trgm"
+  schema   = "public"
+  database = local.database
+
+  depends_on = [postgresql_default_privileges.flyway_tables_to_user]
+}

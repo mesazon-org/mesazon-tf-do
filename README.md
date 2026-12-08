@@ -12,7 +12,8 @@ The __modules__ directory contains reusable Terraform modules that can be used a
   - flyway-user
   - provided-users
   - groups
-  - roles.
+  - roles
+  - extensions (`pg_trgm`).
 - `/spaces-bucket`: Manages a DigitalOcean Spaces (S3-compatible) bucket.
 - `/vpc`: Creates a VPC and its private IP range.
 
