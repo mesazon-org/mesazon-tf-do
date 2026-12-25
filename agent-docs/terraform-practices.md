@@ -123,6 +123,7 @@ data "digitalocean_database_cluster" "postgres_cluster" { name = local.cluster_n
 
 - `modules/postgres-configure/main.tf` declares `provider "postgresql"` inside a child module. Blocks `count`/`for_each` on that module. Leave as-is; do not copy into new modules.
 - `mesazon-clusters` mixes Postgres and Spaces in one stack.
+- `mesazon-shared` has no `environment` local, but `tf-github-spaces.tf` passes the literal `environment = "prod"`: `spaces-bucket` always composes an environment, and the bucket holding the `mesazon-tf-github` state exists only once.
 - `spaces-bucket` and `vpc` expose no outputs.
 - prod environment does not exist yet.
 

@@ -13,4 +13,12 @@ resource "digitalocean_spaces_bucket" "main" {
   acl    = var.acl
 
   force_destroy = var.force_destroy
+
+  dynamic "versioning" {
+    for_each = var.versioning_enabled ? [1] : []
+
+    content {
+      enabled = true
+    }
+  }
 }
