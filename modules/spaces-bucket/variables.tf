@@ -24,3 +24,9 @@ variable "force_destroy" {
   type        = bool
   default     = false
 }
+
+variable "versioning_enabled" {
+  description = "Keep previous versions of every object. Cannot be fully removed once enabled, only suspended."
+  type        = bool
+  default     = false
+}

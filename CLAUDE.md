@@ -28,7 +28,7 @@ subdirectory.
 | Stack | State key | Owns |
 | --- | --- | --- |
 | `mesazon-org/` | `mesazon-org` | DO projects |
-| `mesazon-shared/` | `mesazon-shared` | Cross-environment resources (container registry) |
+| `mesazon-shared/` | `mesazon-shared` | Cross-environment resources (container registry, `mesazon-tf-github` state bucket) |
 | `mesazon-dns/` | `mesazon-dns` | DNS zones |
 | `mesazon-vpc/<env>/` | `mesazon-vpc-<env>` | VPCs |
 | `mesazon-clusters/<env>/` | `mesazon-clusters-<env>` | Postgres clusters, Spaces buckets |
